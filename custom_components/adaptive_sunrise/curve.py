@@ -14,6 +14,7 @@ START_ELEVATION = -6.0
 END_ELEVATION = 6.0
 
 # Sonnenhöhe in Grad, Rot, Grün, Blau, Helligkeit in %, Kelvin (für Lampen ohne Farbe)
+# Gold-Töne mit wenig Blau: Hue zeigt pastellige Töne sonst lachsfarben
 CURVE: tuple[tuple[float, ...], ...] = (
     (-6.0, 255, 40, 0, 1, 1800),
     (-4.0, 255, 50, 0, 8, 1800),
@@ -21,9 +22,9 @@ CURVE: tuple[tuple[float, ...], ...] = (
     (-0.8, 255, 80, 0, 32, 1900),
     (0.5, 255, 105, 8, 48, 2000),
     (1.5, 255, 125, 22, 62, 2200),
-    (3.0, 255, 147, 44, 78, 2450),
-    (4.5, 255, 172, 92, 90, 2950),
-    (6.0, 255, 193, 132, 100, 3500),
+    (3.0, 255, 150, 28, 78, 2450),
+    (4.5, 255, 168, 48, 90, 2950),
+    (6.0, 255, 184, 72, 100, 3500),
 )
 
 
