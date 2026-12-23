@@ -104,6 +104,8 @@ from .curve import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+# Ab dieser Sonnenhöhe läuft die Farbe in die von Adaptive Lighting über
+BLEND_FROM_ELEVATION = 0.0
 COLOR_MODES = {
     ColorMode.HS,
     ColorMode.RGB,
@@ -751,10 +753,10 @@ class SunriseController:
             low = self.options[CONF_EVENING_MIN]
             return replace(look, brightness_pct=low + (100 - low) * look.brightness_pct / 100)
         if now < session.end and not final:
-            return self._sun_look(self.elevation, entity_id)
+            return self._toward_adaptive(self._sun_look(self.elevation, entity_id), self.elevation)
         if self._scene(session) is not None:
             return look_at(END_ELEVATION)
-        sun = self._sun_look(END_ELEVATION, entity_id)
+        sun = self._toward_adaptive(self._sun_look(END_ELEVATION, entity_id), END_ELEVATION)
         day_kelvin, day_rgb, day_pct = self._day_target()
         fade = session.fade.total_seconds()
         part = 1.0 if final or not fade else min(1, (now - session.end).total_seconds() / fade)
@@ -763,6 +765,19 @@ class SunriseController:
             rgb,
             100 + (day_pct - 100) * part,
             round(sun.kelvin + (day_kelvin - sun.kelvin) * part),
+        )
+
+    def _toward_adaptive(self, look: Look, elevation: float) -> Look:
+        """Ab Sonnenaufgang Farbe schrittweise in die von Adaptive Lighting überführen."""
+        if self._adaptive() is None or elevation <= BLEND_FROM_ELEVATION:
+            return look
+        kelvin, rgb, _ = self._day_target()
+        part = min(1.0, (elevation - BLEND_FROM_ELEVATION) / (END_ELEVATION - BLEND_FROM_ELEVATION))
+        part = part * part * (3 - 2 * part)  # weich ein- und auslaufend
+        return Look(
+            tuple(round(a + (b - a) * part) for a, b in zip(look.rgb, rgb)),
+            look.brightness_pct,
+            round(look.kelvin + (kelvin - look.kelvin) * part),
         )
 
     def _adaptive(self) -> State | None:
