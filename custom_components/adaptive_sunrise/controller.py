@@ -104,6 +104,8 @@ from .curve import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+# Ab dieser Farbtemperatur Leuchten mit Weißtönen über Kelvin statt RGB steuern
+WHITE_FROM_KELVIN = 2200
 COLOR_MODES = {
     ColorMode.HS,
     ColorMode.RGB,
@@ -871,7 +873,13 @@ class SunriseController:
         if modes - {ColorMode.ONOFF, ColorMode.UNKNOWN}:
             data[ATTR_BRIGHTNESS] = self._brightness(look)
         has_white = ColorMode.COLOR_TEMP in modes
-        if modes & COLOR_MODES and not (final and has_white):
+        # Warme Weißtöne über Kelvin: Hue zeigt Gold/Goldweiß per RGB lachsfarben
+        white_enough = (
+            has_white
+            and look.kelvin >= WHITE_FROM_KELVIN
+            and self.options[CONF_GRADIENT] != GRADIENT_SKY
+        )
+        if modes & COLOR_MODES and not (final and has_white) and not white_enough:
             data[ATTR_RGB_COLOR] = look.rgb
         elif has_white:
             low = state.attributes.get(ATTR_MIN_COLOR_TEMP_KELVIN) or 2000
