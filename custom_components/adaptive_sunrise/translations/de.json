@@ -1,0 +1,345 @@
+{
+  "title": "Adaptive Sunrise",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptive Sunrise",
+        "description": "Leuchten auswählen. Alle weiteren Einstellungen sind in Bereiche gegliedert.",
+        "data": {
+          "name": "Name",
+          "lights": "Leuchten"
+        },
+        "data_description": {
+          "lights": "Einzelne Leuchten in der Reihenfolge vom Fenster (Sonnenseite) in den Raum. Keine Gruppen."
+        },
+        "sections": {
+          "sunrise": {
+            "name": "Sonnenaufgang",
+            "description": "Start, Weckzeit und Verhalten am Morgen.",
+            "data": {
+              "morning": "Automatik aktiv",
+              "mode": "Startmodus",
+              "alarm_entity": "Weckzeit-Entität",
+              "wake_minutes": "Vorlaufzeit",
+              "earliest": "Frühester Start",
+              "weekdays": "Aktive Wochentage",
+              "day_entity": "Freigabe-Entität",
+              "auto_on": "Leuchten automatisch einschalten",
+              "override": "Eingeschaltete Leuchten übernehmen",
+              "fade_minutes": "Übergangszeit Tageslicht",
+              "day_kelvin": "Farbtemperatur Tageslicht",
+              "adaptive_lighting": "Übergabe an Adaptive Lighting",
+              "off_at_end": "Nach Ablauf ausschalten"
+            },
+            "data_description": {
+              "morning": "Entspricht dem Schalter „Automatik Sonnenaufgang“.",
+              "mode": "Sonnenstand: Ablauf folgt der realen Sonne ab der bürgerlichen Dämmerung. Mobilgerät: volle Helligkeit zur Weckzeit des Mobilgeräts, ohne Weckzeit gilt Sonnenstand. Feste Weckzeit: täglich volle Helligkeit zur eingestellten Weckzeit.",
+              "alarm_entity": "Entität mit der nächsten Weckzeit, z. B. input_datetime.wecker_pascal. Leer: integrierte Entität „Weckzeit Mobilgerät“.",
+              "wake_minutes": "Dauer des Sonnenaufgangs vor der Weckzeit.",
+              "earliest": "Gilt im Startmodus Sonnenstand. Beginnt die Dämmerung früher, startet der Ablauf zu dieser Uhrzeit beim aktuellen Sonnenstand.",
+              "day_entity": "Optional, z. B. binary_sensor.workday_sensor. Ist sie aus, entfällt der Sonnenaufgang an diesem Tag.",
+              "auto_on": "Aus: nur bereits oder später eingeschaltete Leuchten folgen.",
+              "override": "Aus: Leuchten, die beim Start bereits eingeschaltet sind, bleiben unverändert.",
+              "adaptive_lighting": "Optional. Während des Ablaufs pausiert, danach übernimmt Adaptive Lighting mit seinen aktuellen Werten.",
+              "weekdays": "Gilt im Startmodus Sonnenstand.",
+              "fade_minutes": "Dauer des Übergangs zum Tageslicht nach dem Sonnenaufgang.",
+              "day_kelvin": "Zielwert nach dem Sonnenaufgang, sofern keine Übergabe an Adaptive Lighting erfolgt.",
+              "off_at_end": "Leuchten werden nach dem Übergang ausgeschaltet."
+            }
+          },
+          "sunset": {
+            "name": "Sonnenuntergang",
+            "description": "Abendliches Herunterdimmen.",
+            "data": {
+              "evening": "Automatik aktiv",
+              "evening_time": "Startzeit",
+              "evening_minutes": "Dimmdauer",
+              "evening_min_brightness": "Mindesthelligkeit",
+              "evening_off": "Nach Ablauf ausschalten"
+            },
+            "data_description": {
+              "evening": "Entspricht dem Schalter „Automatik Sonnenuntergang“. Nur eingeschaltete Leuchten folgen.",
+              "evening_time": "Optional. Leer: Ablauf folgt der realen Sonne. Mit Uhrzeit: täglicher Start zu dieser Zeit.",
+              "evening_minutes": "Gilt mit Startzeit.",
+              "evening_min_brightness": "Helligkeit am Ende des Sonnenuntergangs.",
+              "evening_off": "Leuchten werden am Ende des Sonnenuntergangs ausgeschaltet."
+            }
+          },
+          "look": {
+            "name": "Lichtmodus",
+            "description": "Farben, Szenen und Helligkeit.",
+            "data": {
+              "style": "Lichtmodus Sonnenaufgang",
+              "morning_scene": "Szene Sonnenaufgang",
+              "evening_style": "Lichtmodus Sonnenuntergang",
+              "evening_scene": "Szene Sonnenuntergang",
+              "gradient": "Farbverlauf",
+              "max_brightness": "Maximale Helligkeit"
+            },
+            "data_description": {
+              "style": "Adaptiv: Farbe und Helligkeit werden je Leuchte berechnet. Eigene Szene: die gewählte Hue-Szene wird gedimmt.",
+              "morning_scene": "Hue-Szene für den Lichtmodus Eigene Szene.",
+              "evening_style": "Wie Lichtmodus Sonnenaufgang, für den Abend.",
+              "evening_scene": "Optional. Leer: Szene Sonnenaufgang.",
+              "gradient": "Bei mehreren Leuchten im Lichtmodus Adaptiv.",
+              "max_brightness": "Obergrenze für alle Leuchten."
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adaptive Sunrise",
+        "data": {
+          "lights": "Leuchten"
+        },
+        "data_description": {
+          "lights": "Einzelne Leuchten in der Reihenfolge vom Fenster (Sonnenseite) in den Raum. Keine Gruppen."
+        },
+        "sections": {
+          "sunrise": {
+            "name": "Sonnenaufgang",
+            "description": "Start, Weckzeit und Verhalten am Morgen.",
+            "data": {
+              "morning": "Automatik aktiv",
+              "mode": "Startmodus",
+              "alarm_entity": "Weckzeit-Entität",
+              "wake_minutes": "Vorlaufzeit",
+              "earliest": "Frühester Start",
+              "weekdays": "Aktive Wochentage",
+              "day_entity": "Freigabe-Entität",
+              "auto_on": "Leuchten automatisch einschalten",
+              "override": "Eingeschaltete Leuchten übernehmen",
+              "fade_minutes": "Übergangszeit Tageslicht",
+              "day_kelvin": "Farbtemperatur Tageslicht",
+              "adaptive_lighting": "Übergabe an Adaptive Lighting",
+              "off_at_end": "Nach Ablauf ausschalten"
+            },
+            "data_description": {
+              "morning": "Entspricht dem Schalter „Automatik Sonnenaufgang“.",
+              "mode": "Sonnenstand: Ablauf folgt der realen Sonne ab der bürgerlichen Dämmerung. Mobilgerät: volle Helligkeit zur Weckzeit des Mobilgeräts, ohne Weckzeit gilt Sonnenstand. Feste Weckzeit: täglich volle Helligkeit zur eingestellten Weckzeit.",
+              "alarm_entity": "Entität mit der nächsten Weckzeit, z. B. input_datetime.wecker_pascal. Leer: integrierte Entität „Weckzeit Mobilgerät“.",
+              "wake_minutes": "Dauer des Sonnenaufgangs vor der Weckzeit.",
+              "earliest": "Gilt im Startmodus Sonnenstand. Beginnt die Dämmerung früher, startet der Ablauf zu dieser Uhrzeit beim aktuellen Sonnenstand.",
+              "day_entity": "Optional, z. B. binary_sensor.workday_sensor. Ist sie aus, entfällt der Sonnenaufgang an diesem Tag.",
+              "auto_on": "Aus: nur bereits oder später eingeschaltete Leuchten folgen.",
+              "override": "Aus: Leuchten, die beim Start bereits eingeschaltet sind, bleiben unverändert.",
+              "adaptive_lighting": "Optional. Während des Ablaufs pausiert, danach übernimmt Adaptive Lighting mit seinen aktuellen Werten.",
+              "weekdays": "Gilt im Startmodus Sonnenstand.",
+              "fade_minutes": "Dauer des Übergangs zum Tageslicht nach dem Sonnenaufgang.",
+              "day_kelvin": "Zielwert nach dem Sonnenaufgang, sofern keine Übergabe an Adaptive Lighting erfolgt.",
+              "off_at_end": "Leuchten werden nach dem Übergang ausgeschaltet."
+            }
+          },
+          "sunset": {
+            "name": "Sonnenuntergang",
+            "description": "Abendliches Herunterdimmen.",
+            "data": {
+              "evening": "Automatik aktiv",
+              "evening_time": "Startzeit",
+              "evening_minutes": "Dimmdauer",
+              "evening_min_brightness": "Mindesthelligkeit",
+              "evening_off": "Nach Ablauf ausschalten"
+            },
+            "data_description": {
+              "evening": "Entspricht dem Schalter „Automatik Sonnenuntergang“. Nur eingeschaltete Leuchten folgen.",
+              "evening_time": "Optional. Leer: Ablauf folgt der realen Sonne. Mit Uhrzeit: täglicher Start zu dieser Zeit.",
+              "evening_minutes": "Gilt mit Startzeit.",
+              "evening_min_brightness": "Helligkeit am Ende des Sonnenuntergangs.",
+              "evening_off": "Leuchten werden am Ende des Sonnenuntergangs ausgeschaltet."
+            }
+          },
+          "look": {
+            "name": "Lichtmodus",
+            "description": "Farben, Szenen und Helligkeit.",
+            "data": {
+              "style": "Lichtmodus Sonnenaufgang",
+              "morning_scene": "Szene Sonnenaufgang",
+              "evening_style": "Lichtmodus Sonnenuntergang",
+              "evening_scene": "Szene Sonnenuntergang",
+              "gradient": "Farbverlauf",
+              "max_brightness": "Maximale Helligkeit"
+            },
+            "data_description": {
+              "style": "Adaptiv: Farbe und Helligkeit werden je Leuchte berechnet. Eigene Szene: die gewählte Hue-Szene wird gedimmt.",
+              "morning_scene": "Hue-Szene für den Lichtmodus Eigene Szene.",
+              "evening_style": "Wie Lichtmodus Sonnenaufgang, für den Abend.",
+              "evening_scene": "Optional. Leer: Szene Sonnenaufgang.",
+              "gradient": "Bei mehreren Leuchten im Lichtmodus Adaptiv.",
+              "max_brightness": "Obergrenze für alle Leuchten."
+            }
+          }
+        },
+        "description": "Leuchten auswählen. Alle weiteren Einstellungen sind in Bereiche gegliedert."
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Montag",
+        "tue": "Dienstag",
+        "wed": "Mittwoch",
+        "thu": "Donnerstag",
+        "fri": "Freitag",
+        "sat": "Samstag",
+        "sun": "Sonntag"
+      }
+    },
+    "gradient": {
+      "options": {
+        "natural": "Natürlich (Sonnenfarben)",
+        "sky": "Himmel (mit Rosa und Violett)",
+        "off": "Aus",
+        "light": "Leicht",
+        "medium": "Mittel",
+        "strong": "Stark"
+      }
+    },
+    "mode": {
+      "options": {
+        "dawn": "Sonnenstand",
+        "alarm": "Mobilgerät",
+        "alarm_daily": "Feste Weckzeit"
+      }
+    },
+    "style": {
+      "options": {
+        "colors": "Adaptiv",
+        "hue_scene": "Eigene Szene"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "morning": {
+        "name": "Automatik Sonnenaufgang"
+      },
+      "evening": {
+        "name": "Automatik Sonnenuntergang"
+      }
+    },
+    "sensor": {
+      "alarm": {
+        "name": "Nächste Weckzeit"
+      },
+      "next_start": {
+        "name": "Start Sonnenaufgang"
+      },
+      "next_bright": {
+        "name": "Volle Helligkeit"
+      },
+      "progress": {
+        "name": "Fortschritt",
+        "state_attributes": {
+          "laeuft": {
+            "name": "Aktiv",
+            "state": {
+              "true": "Ja",
+              "false": "Nein"
+            }
+          },
+          "ablauf": {
+            "name": "Ablauf",
+            "state": {
+              "morning": "Sonnenaufgang",
+              "evening": "Sonnenuntergang"
+            }
+          },
+          "beginn": {
+            "name": "Nächster Start"
+          },
+          "ende": {
+            "name": "Nächstes Ende"
+          },
+          "sonnenhoehe": {
+            "name": "Sonnenhöhe"
+          },
+          "helligkeit": {
+            "name": "Helligkeit"
+          },
+          "rgb_farbe": {
+            "name": "RGB-Farbe"
+          },
+          "folgende_lampen": {
+            "name": "Gesteuerte Leuchten"
+          },
+          "manuell_gesteuert": {
+            "name": "Manuell übersteuert"
+          }
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Ereignisse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "sunrise_started": "Sonnenaufgang gestartet",
+              "wake_up": "Volle Helligkeit erreicht",
+              "sunrise_finished": "Sonnenaufgang beendet",
+              "sunset_started": "Sonnenuntergang gestartet",
+              "sunset_finished": "Sonnenuntergang beendet",
+              "skipped": "Sonnenaufgang ausgesetzt",
+              "manual_control": "Manuell übersteuert"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Startmodus",
+        "state": {
+          "dawn": "Sonnenstand",
+          "alarm": "Mobilgerät",
+          "alarm_daily": "Feste Weckzeit"
+        }
+      },
+      "style": {
+        "name": "Lichtmodus Sonnenaufgang",
+        "state": {
+          "colors": "Adaptiv",
+          "hue_scene": "Eigene Szene"
+        }
+      },
+      "evening_style": {
+        "name": "Lichtmodus Sonnenuntergang",
+        "state": {
+          "colors": "Adaptiv",
+          "hue_scene": "Eigene Szene"
+        }
+      }
+    },
+    "datetime": {
+      "next_alarm": {
+        "name": "Weckzeit Mobilgerät"
+      }
+    },
+    "time": {
+      "wake_time": {
+        "name": "Weckzeit"
+      }
+    }
+  },
+  "services": {
+    "set_iphone_alarms": {
+      "name": "Weckzeiten vom Mobilgerät übernehmen",
+      "description": "Übernimmt alle aktiven Weckzeiten vom Mobilgerät und schreibt die nächste in die Ziel-Entität. Ohne aktive Weckzeit wird der 01.01.2000 gesetzt.",
+      "fields": {
+        "entity_id": {
+          "name": "Ziel-Entität",
+          "description": "input_datetime mit Datum und Uhrzeit oder die Entität „Weckzeit Mobilgerät“."
+        },
+        "alarms": {
+          "name": "Weckzeiten",
+          "description": "Je Weckzeit Stunde:Minute|Wochentage, mehrere durch ; getrennt, z. B. 7:30|Montag,Dienstag;9:0|Samstag"
+        }
+      }
+    }
+  }
+}

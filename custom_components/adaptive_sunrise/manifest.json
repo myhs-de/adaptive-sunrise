@@ -1,0 +1,16 @@
+{
+  "domain": "adaptive_sunrise",
+  "name": "Adaptive Sunrise",
+  "codeowners": [
+    "@myhs-de"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "light"
+  ],
+  "documentation": "https://github.com/myhs-de/adaptive-sunrise",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/myhs-de/adaptive-sunrise/issues",
+  "version": "3.6.2"
+}

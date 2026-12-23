@@ -1,0 +1,345 @@
+{
+  "title": "Adaptive Sunrise",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Adaptive Sunrise",
+        "description": "Select the lights. All other settings are grouped into sections.",
+        "data": {
+          "name": "Name",
+          "lights": "Lights"
+        },
+        "data_description": {
+          "lights": "Individual lights, ordered from the window (sun side) into the room. No groups."
+        },
+        "sections": {
+          "sunrise": {
+            "name": "Sunrise",
+            "description": "Start, wake time and morning behaviour.",
+            "data": {
+              "morning": "Automation enabled",
+              "mode": "Start mode",
+              "alarm_entity": "Wake time entity",
+              "wake_minutes": "Lead time",
+              "earliest": "Earliest start",
+              "weekdays": "Active weekdays",
+              "day_entity": "Enable entity",
+              "auto_on": "Turn lights on automatically",
+              "override": "Take over lights that are on",
+              "fade_minutes": "Daylight transition time",
+              "day_kelvin": "Daylight colour temperature",
+              "adaptive_lighting": "Hand over to Adaptive Lighting",
+              "off_at_end": "Turn off after run"
+            },
+            "data_description": {
+              "morning": "Same as the Automatic sunrise switch.",
+              "mode": "Sun position: follows the real sun from civil dawn. Mobile device: full brightness at the mobile device wake time, otherwise sun position. Fixed wake time: full brightness every day at the set wake time.",
+              "alarm_entity": "Entity with the next wake time, e.g. input_datetime.wecker_pascal. Empty: built-in Wake time mobile device entity.",
+              "wake_minutes": "Duration of the sunrise before the wake time.",
+              "earliest": "Sun position mode only.",
+              "day_entity": "Optional, e.g. binary_sensor.workday_sensor. When off, no sunrise that day.",
+              "auto_on": "Off: only lights already on or turned on later follow.",
+              "override": "Off: lights already on at the start stay unchanged.",
+              "adaptive_lighting": "Optional. Paused during the run, then Adaptive Lighting takes over.",
+              "weekdays": "Sun position mode only.",
+              "fade_minutes": "Transition to daylight after the sunrise.",
+              "day_kelvin": "Target after the sunrise unless handed over to Adaptive Lighting.",
+              "off_at_end": "Lights turn off after the transition."
+            }
+          },
+          "sunset": {
+            "name": "Sunset",
+            "description": "Evening dimming.",
+            "data": {
+              "evening": "Automation enabled",
+              "evening_time": "Start time",
+              "evening_minutes": "Dimming duration",
+              "evening_min_brightness": "Minimum brightness",
+              "evening_off": "Turn off after run"
+            },
+            "data_description": {
+              "evening": "Same as the Automatic sunset switch. Only lights that are on follow.",
+              "evening_time": "Optional. Empty: follows the real sun.",
+              "evening_minutes": "With start time only.",
+              "evening_min_brightness": "Brightness at the end of the sunset.",
+              "evening_off": "Lights turn off at the end of the sunset."
+            }
+          },
+          "look": {
+            "name": "Light mode",
+            "description": "Colours, scenes and brightness.",
+            "data": {
+              "style": "Light mode sunrise",
+              "morning_scene": "Sunrise scene",
+              "evening_style": "Light mode sunset",
+              "evening_scene": "Sunset scene",
+              "gradient": "Colour gradient",
+              "max_brightness": "Maximum brightness"
+            },
+            "data_description": {
+              "style": "Adaptive: colour and brightness per light. Own scene: the chosen Hue scene is dimmed.",
+              "morning_scene": "Hue scene for Own scene.",
+              "evening_style": "Like Light mode sunrise, for the evening.",
+              "evening_scene": "Optional. Empty: sunrise scene.",
+              "gradient": "Several lights in Adaptive mode.",
+              "max_brightness": "Upper limit for all lights."
+            }
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Adaptive Sunrise",
+        "data": {
+          "lights": "Lights"
+        },
+        "data_description": {
+          "lights": "Individual lights, ordered from the window (sun side) into the room. No groups."
+        },
+        "sections": {
+          "sunrise": {
+            "name": "Sunrise",
+            "description": "Start, wake time and morning behaviour.",
+            "data": {
+              "morning": "Automation enabled",
+              "mode": "Start mode",
+              "alarm_entity": "Wake time entity",
+              "wake_minutes": "Lead time",
+              "earliest": "Earliest start",
+              "weekdays": "Active weekdays",
+              "day_entity": "Enable entity",
+              "auto_on": "Turn lights on automatically",
+              "override": "Take over lights that are on",
+              "fade_minutes": "Daylight transition time",
+              "day_kelvin": "Daylight colour temperature",
+              "adaptive_lighting": "Hand over to Adaptive Lighting",
+              "off_at_end": "Turn off after run"
+            },
+            "data_description": {
+              "morning": "Same as the Automatic sunrise switch.",
+              "mode": "Sun position: follows the real sun from civil dawn. Mobile device: full brightness at the mobile device wake time, otherwise sun position. Fixed wake time: full brightness every day at the set wake time.",
+              "alarm_entity": "Entity with the next wake time, e.g. input_datetime.wecker_pascal. Empty: built-in Wake time mobile device entity.",
+              "wake_minutes": "Duration of the sunrise before the wake time.",
+              "earliest": "Sun position mode only.",
+              "day_entity": "Optional, e.g. binary_sensor.workday_sensor. When off, no sunrise that day.",
+              "auto_on": "Off: only lights already on or turned on later follow.",
+              "override": "Off: lights already on at the start stay unchanged.",
+              "adaptive_lighting": "Optional. Paused during the run, then Adaptive Lighting takes over.",
+              "weekdays": "Sun position mode only.",
+              "fade_minutes": "Transition to daylight after the sunrise.",
+              "day_kelvin": "Target after the sunrise unless handed over to Adaptive Lighting.",
+              "off_at_end": "Lights turn off after the transition."
+            }
+          },
+          "sunset": {
+            "name": "Sunset",
+            "description": "Evening dimming.",
+            "data": {
+              "evening": "Automation enabled",
+              "evening_time": "Start time",
+              "evening_minutes": "Dimming duration",
+              "evening_min_brightness": "Minimum brightness",
+              "evening_off": "Turn off after run"
+            },
+            "data_description": {
+              "evening": "Same as the Automatic sunset switch. Only lights that are on follow.",
+              "evening_time": "Optional. Empty: follows the real sun.",
+              "evening_minutes": "With start time only.",
+              "evening_min_brightness": "Brightness at the end of the sunset.",
+              "evening_off": "Lights turn off at the end of the sunset."
+            }
+          },
+          "look": {
+            "name": "Light mode",
+            "description": "Colours, scenes and brightness.",
+            "data": {
+              "style": "Light mode sunrise",
+              "morning_scene": "Sunrise scene",
+              "evening_style": "Light mode sunset",
+              "evening_scene": "Sunset scene",
+              "gradient": "Colour gradient",
+              "max_brightness": "Maximum brightness"
+            },
+            "data_description": {
+              "style": "Adaptive: colour and brightness per light. Own scene: the chosen Hue scene is dimmed.",
+              "morning_scene": "Hue scene for Own scene.",
+              "evening_style": "Like Light mode sunrise, for the evening.",
+              "evening_scene": "Optional. Empty: sunrise scene.",
+              "gradient": "Several lights in Adaptive mode.",
+              "max_brightness": "Upper limit for all lights."
+            }
+          }
+        },
+        "description": "Select the lights. All other settings are grouped into sections."
+      }
+    }
+  },
+  "selector": {
+    "weekday": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "gradient": {
+      "options": {
+        "natural": "Natural (sun colours)",
+        "sky": "Sky (with pink and violet)",
+        "off": "Off",
+        "light": "Light",
+        "medium": "Medium",
+        "strong": "Strong"
+      }
+    },
+    "mode": {
+      "options": {
+        "dawn": "Sun position",
+        "alarm": "Mobile device",
+        "alarm_daily": "Fixed wake time"
+      }
+    },
+    "style": {
+      "options": {
+        "colors": "Adaptive",
+        "hue_scene": "Own scene"
+      }
+    }
+  },
+  "entity": {
+    "switch": {
+      "morning": {
+        "name": "Automatic sunrise"
+      },
+      "evening": {
+        "name": "Automatic sunset"
+      }
+    },
+    "sensor": {
+      "alarm": {
+        "name": "Next wake time"
+      },
+      "next_start": {
+        "name": "Sunrise start"
+      },
+      "next_bright": {
+        "name": "Full brightness"
+      },
+      "progress": {
+        "name": "Progress",
+        "state_attributes": {
+          "laeuft": {
+            "name": "Active",
+            "state": {
+              "true": "Yes",
+              "false": "No"
+            }
+          },
+          "ablauf": {
+            "name": "Run",
+            "state": {
+              "morning": "Sunrise",
+              "evening": "Sunset"
+            }
+          },
+          "beginn": {
+            "name": "Next start"
+          },
+          "ende": {
+            "name": "Next end"
+          },
+          "sonnenhoehe": {
+            "name": "Sun elevation"
+          },
+          "helligkeit": {
+            "name": "Brightness"
+          },
+          "rgb_farbe": {
+            "name": "RGB colour"
+          },
+          "folgende_lampen": {
+            "name": "Controlled lights"
+          },
+          "manuell_gesteuert": {
+            "name": "Manually overridden"
+          }
+        }
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Events",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "sunrise_started": "Sunrise started",
+              "wake_up": "Full brightness reached",
+              "sunrise_finished": "Sunrise finished",
+              "sunset_started": "Sunset started",
+              "sunset_finished": "Sunset finished",
+              "skipped": "Sunrise suspended",
+              "manual_control": "Manually overridden"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Start mode",
+        "state": {
+          "dawn": "Sun position",
+          "alarm": "Mobile device",
+          "alarm_daily": "Fixed wake time"
+        }
+      },
+      "style": {
+        "name": "Light mode sunrise",
+        "state": {
+          "colors": "Adaptive",
+          "hue_scene": "Own scene"
+        }
+      },
+      "evening_style": {
+        "name": "Light mode sunset",
+        "state": {
+          "colors": "Adaptive",
+          "hue_scene": "Own scene"
+        }
+      }
+    },
+    "datetime": {
+      "next_alarm": {
+        "name": "Wake time mobile device"
+      }
+    },
+    "time": {
+      "wake_time": {
+        "name": "Wake time"
+      }
+    }
+  },
+  "services": {
+    "set_iphone_alarms": {
+      "name": "Set wake times from mobile device",
+      "description": "Takes all active wake times from the mobile device and writes the next one to the target entity. Without an active wake time 1 Jan 2000 is set.",
+      "fields": {
+        "entity_id": {
+          "name": "Target entity",
+          "description": "input_datetime with date and time or the Wake time mobile device entity."
+        },
+        "alarms": {
+          "name": "Wake times",
+          "description": "Per wake time hour:minute|weekdays, several separated by ;, e.g. 7:30|Monday,Tuesday;9:0|Saturday"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+set_iphone_alarms:
+  fields:
+    entity_id:
+      required: true
+      example: input_datetime.iphone_wecker
+      selector:
+        entity:
+          multiple: true
+          domain:
+            - input_datetime
+            - datetime
+    alarms:
+      required: true
+      example: "7:30|Montag, Dienstag;9:0|Samstag, Sonntag"
+      selector:
+        text:
+          multiline: true
