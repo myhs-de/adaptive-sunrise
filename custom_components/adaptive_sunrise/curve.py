@@ -87,6 +87,7 @@ class Look:
     rgb: tuple[int, int, int]
     brightness_pct: float
     kelvin: int
+    xy: tuple[float, float] | None = None  # genaue Farbe für Hue (CIE xy), wenn gesetzt
 
 
 def sun_elevation(observer: Observer, when: datetime) -> float:

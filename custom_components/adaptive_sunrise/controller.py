@@ -22,6 +22,7 @@ from homeassistant.components.light import (
     ATTR_MIN_COLOR_TEMP_KELVIN,
     ATTR_RGB_COLOR,
     ATTR_SUPPORTED_COLOR_MODES,
+    ATTR_XY_COLOR,
     ATTR_TRANSITION,
     DOMAIN as LIGHT_DOMAIN,
     ColorMode,
@@ -47,7 +48,12 @@ from homeassistant.helpers.event import (
     async_track_time_interval,
 )
 from homeassistant.util import dt as dt_util
-from homeassistant.util.color import color_RGB_to_hsv, color_temperature_to_rgb
+from homeassistant.util.color import (
+    color_RGB_to_hsv,
+    color_RGB_to_xy,
+    color_temperature_to_rgb,
+    color_xy_to_hs,
+)
 
 from .const import (
     BRIGHTNESS_TOLERANCE,
@@ -650,14 +656,14 @@ class SunriseController:
             if not low - BRIGHTNESS_TOLERANCE <= level <= high + BRIGHTNESS_TOLERANCE:
                 return True
         mode = attrs.get(ATTR_COLOR_MODE)
-        if ATTR_RGB_COLOR in current and mode == ColorMode.COLOR_TEMP:
+        if (ATTR_RGB_COLOR in current or ATTR_XY_COLOR in current) and mode == ColorMode.COLOR_TEMP:
             return True
         if ATTR_COLOR_TEMP_KELVIN in current and mode in COLOR_MODES:
             return True
         hs = attrs.get(ATTR_HS_COLOR)
         hues = [
             color_RGB_to_hsv(*p[ATTR_RGB_COLOR])[0] for p in sent if ATTR_RGB_COLOR in p
-        ]
+        ] + [color_xy_to_hs(*p[ATTR_XY_COLOR])[0] for p in sent if ATTR_XY_COLOR in p]
         if hs and hs[1] > 30 and hues and mode in COLOR_MODES:
             low, high = min(hues), max(hues)
             if not low <= hs[0] <= high and min(
@@ -761,10 +767,15 @@ class SunriseController:
         fade = session.fade.total_seconds()
         part = 1.0 if final or not fade else min(1, (now - session.end).total_seconds() / fade)
         rgb = tuple(round(a + (b - a) * part) for a, b in zip(sun.rgb, day_rgb))
+        xy = None
+        if sun.xy is not None:
+            target = self._adaptive_xy() or color_RGB_to_xy(*day_rgb)
+            xy = tuple(round(a + (b - a) * part, 4) for a, b in zip(sun.xy, target))
         return Look(
             rgb,
             100 + (day_pct - 100) * part,
             round(sun.kelvin + (day_kelvin - sun.kelvin) * part),
+            xy,
         )
 
     def _toward_adaptive(self, look: Look, elevation: float) -> Look:
@@ -774,11 +785,27 @@ class SunriseController:
         kelvin, rgb, _ = self._day_target()
         part = min(1.0, (elevation - BLEND_FROM_ELEVATION) / (END_ELEVATION - BLEND_FROM_ELEVATION))
         part = part * part * (3 - 2 * part)  # weich ein- und auslaufend
+        # Übergang im xy-Farbraum: bleibt auf der Linie der Sonnenfarben, kein Pastell/Lachs
+        start = color_RGB_to_xy(*look.rgb)
+        target = self._adaptive_xy() or color_RGB_to_xy(*rgb)
+        xy = (
+            round(start[0] + (target[0] - start[0]) * part, 4),
+            round(start[1] + (target[1] - start[1]) * part, 4),
+        )
         return Look(
             tuple(round(a + (b - a) * part) for a, b in zip(look.rgb, rgb)),
             look.brightness_pct,
             round(look.kelvin + (kelvin - look.kelvin) * part),
+            xy,
         )
+
+    def _adaptive_xy(self) -> tuple[float, float] | None:
+        """Genaue Farbe von Adaptive Lighting als CIE xy."""
+        if (state := self._adaptive()) is None:
+            return None
+        if (xy := state.attributes.get("xy_color")) and len(xy) == 2:
+            return float(xy[0]), float(xy[1])
+        return None
 
     def _adaptive(self) -> State | None:
         """Schalter von Adaptive Lighting, wenn eingetragen und eingeschaltet."""
@@ -887,7 +914,10 @@ class SunriseController:
             data[ATTR_BRIGHTNESS] = self._brightness(look)
         has_white = ColorMode.COLOR_TEMP in modes
         if modes & COLOR_MODES and not (final and has_white):
-            data[ATTR_RGB_COLOR] = look.rgb
+            if look.xy is not None and ColorMode.XY in modes:
+                data[ATTR_XY_COLOR] = look.xy
+            else:
+                data[ATTR_RGB_COLOR] = look.rgb
         elif has_white:
             low = state.attributes.get(ATTR_MIN_COLOR_TEMP_KELVIN) or 2000
             high = state.attributes.get(ATTR_MAX_COLOR_TEMP_KELVIN) or 6500
