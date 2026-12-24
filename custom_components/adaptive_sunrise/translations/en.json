@@ -26,6 +26,7 @@
               "day_entity": "Enable entity",
               "auto_on": "Turn lights on automatically",
               "override": "Take over lights that are on",
+              "morning_min_brightness": "Minimum brightness",
               "fade_minutes": "Daylight transition time",
               "day_kelvin": "Daylight colour temperature",
               "adaptive_lighting": "Hand over to Adaptive Lighting",
@@ -42,6 +43,7 @@
               "override": "Off: lights already on at the start stay unchanged.",
               "adaptive_lighting": "Optional. Paused during the run, then Adaptive Lighting takes over.",
               "weekdays": "Sun position mode only.",
+              "morning_min_brightness": "Brightness at the start of the sunrise, e.g. 30 % for a dining room or kitchen. 1 %: naturally dark start.",
               "fade_minutes": "Transition to daylight after the sunrise.",
               "day_kelvin": "Target after the sunrise unless handed over to Adaptive Lighting.",
               "off_at_end": "Lights turn off after the transition."
@@ -113,6 +115,7 @@
               "day_entity": "Enable entity",
               "auto_on": "Turn lights on automatically",
               "override": "Take over lights that are on",
+              "morning_min_brightness": "Minimum brightness",
               "fade_minutes": "Daylight transition time",
               "day_kelvin": "Daylight colour temperature",
               "adaptive_lighting": "Hand over to Adaptive Lighting",
@@ -129,6 +132,7 @@
               "override": "Off: lights already on at the start stay unchanged.",
               "adaptive_lighting": "Optional. Paused during the run, then Adaptive Lighting takes over.",
               "weekdays": "Sun position mode only.",
+              "morning_min_brightness": "Brightness at the start of the sunrise, e.g. 30 % for a dining room or kitchen. 1 %: naturally dark start.",
               "fade_minutes": "Transition to daylight after the sunrise.",
               "day_kelvin": "Target after the sunrise unless handed over to Adaptive Lighting.",
               "off_at_end": "Lights turn off after the transition."

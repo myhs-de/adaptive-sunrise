@@ -26,6 +26,7 @@
               "day_entity": "Freigabe-Entität",
               "auto_on": "Leuchten automatisch einschalten",
               "override": "Eingeschaltete Leuchten übernehmen",
+              "morning_min_brightness": "Mindesthelligkeit",
               "fade_minutes": "Übergangszeit Tageslicht",
               "day_kelvin": "Farbtemperatur Tageslicht",
               "adaptive_lighting": "Übergabe an Adaptive Lighting",
@@ -42,6 +43,7 @@
               "override": "Aus: Leuchten, die beim Start bereits eingeschaltet sind, bleiben unverändert.",
               "adaptive_lighting": "Optional. Während des Ablaufs pausiert, danach übernimmt Adaptive Lighting mit seinen aktuellen Werten.",
               "weekdays": "Gilt im Startmodus Sonnenstand.",
+              "morning_min_brightness": "Helligkeit zu Beginn des Sonnenaufgangs, z. B. 30 % für Esszimmer oder Küche. 1 %: natürlich dunkler Beginn.",
               "fade_minutes": "Dauer des Übergangs zum Tageslicht nach dem Sonnenaufgang.",
               "day_kelvin": "Zielwert nach dem Sonnenaufgang, sofern keine Übergabe an Adaptive Lighting erfolgt.",
               "off_at_end": "Leuchten werden nach dem Übergang ausgeschaltet."
@@ -113,6 +115,7 @@
               "day_entity": "Freigabe-Entität",
               "auto_on": "Leuchten automatisch einschalten",
               "override": "Eingeschaltete Leuchten übernehmen",
+              "morning_min_brightness": "Mindesthelligkeit",
               "fade_minutes": "Übergangszeit Tageslicht",
               "day_kelvin": "Farbtemperatur Tageslicht",
               "adaptive_lighting": "Übergabe an Adaptive Lighting",
@@ -129,6 +132,7 @@
               "override": "Aus: Leuchten, die beim Start bereits eingeschaltet sind, bleiben unverändert.",
               "adaptive_lighting": "Optional. Während des Ablaufs pausiert, danach übernimmt Adaptive Lighting mit seinen aktuellen Werten.",
               "weekdays": "Gilt im Startmodus Sonnenstand.",
+              "morning_min_brightness": "Helligkeit zu Beginn des Sonnenaufgangs, z. B. 30 % für Esszimmer oder Küche. 1 %: natürlich dunkler Beginn.",
               "fade_minutes": "Dauer des Übergangs zum Tageslicht nach dem Sonnenaufgang.",
               "day_kelvin": "Zielwert nach dem Sonnenaufgang, sofern keine Übergabe an Adaptive Lighting erfolgt.",
               "off_at_end": "Leuchten werden nach dem Übergang ausgeschaltet."

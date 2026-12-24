@@ -30,6 +30,7 @@ CONF_ADAPTIVE_LIGHTING = "adaptive_lighting"
 AL_DOMAIN = "adaptive_lighting"
 CONF_EVENING = "evening"
 CONF_EVENING_MIN = "evening_min_brightness"
+CONF_MORNING_MIN = "morning_min_brightness"
 CONF_DAY_ENTITY = "day_entity"
 CONF_STYLE = "style"  # morgens (Sonnenaufgang, Simulation, Schlummern)
 CONF_EVENING_STYLE = "evening_style"
@@ -90,6 +91,7 @@ DEFAULTS = {
     CONF_MORNING: True,
     CONF_EVENING: False,
     CONF_EVENING_MIN: 30,
+    CONF_MORNING_MIN: 1,
     CONF_STYLE: STYLE_COLORS,
     CONF_EVENING_STYLE: STYLE_COLORS,
     CONF_EVENING_MINUTES: 30,

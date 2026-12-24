@@ -72,6 +72,7 @@ from .const import (
     CONF_ADAPTIVE_LIGHTING,
     AL_DOMAIN,
     CONF_EVENING_MIN,
+    CONF_MORNING_MIN,
     CONF_EVENING_MINUTES,
     CONF_EVENING_OFF,
     CONF_EVENING_TIME,
@@ -752,14 +753,16 @@ class SunriseController:
             # Szene mit fester Dauer: hoch- bzw. herunterdimmen wie das Tageslicht
             look = look_at(self.elevation)  # Helligkeit wie das echte Tageslicht
             if session.kind != KIND_EVENING:
-                return look_at(END_ELEVATION) if now >= session.end or final else look
+                return look_at(END_ELEVATION) if now >= session.end or final else self._morning_min(look)
         else:
             look = self._sun_look(self.elevation, entity_id)
         if session.kind == KIND_EVENING:
             low = self.options[CONF_EVENING_MIN]
             return replace(look, brightness_pct=low + (100 - low) * look.brightness_pct / 100)
         if now < session.end and not final:
-            return self._toward_adaptive(self._sun_look(self.elevation, entity_id), self.elevation)
+            return self._morning_min(
+                self._toward_adaptive(self._sun_look(self.elevation, entity_id), self.elevation)
+            )
         if self._scene(session) is not None:
             return look_at(END_ELEVATION)
         sun = self._toward_adaptive(self._sun_look(END_ELEVATION, entity_id), END_ELEVATION)
@@ -777,6 +780,13 @@ class SunriseController:
             round(sun.kelvin + (day_kelvin - sun.kelvin) * part),
             xy,
         )
+
+    def _morning_min(self, look: Look) -> Look:
+        """Sonnenaufgang beginnt bei der Mindesthelligkeit statt fast dunkel."""
+        low = float(self.options.get(CONF_MORNING_MIN, 1))
+        if low <= 1:
+            return look
+        return replace(look, brightness_pct=low + (100 - low) * look.brightness_pct / 100)
 
     def _toward_adaptive(self, look: Look, elevation: float) -> Look:
         """Ab Sonnenaufgang Farbe schrittweise in die von Adaptive Lighting überführen."""
